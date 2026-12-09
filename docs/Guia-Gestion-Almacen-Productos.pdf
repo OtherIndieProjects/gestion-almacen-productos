@@ -1,0 +1,370 @@
+%PDF-1.4
+1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj
+2 0 obj<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R] /Count 6 >>endobj
+3 0 obj<< /Length 2939 >>stream
+BT /F2 11 Tf 40 770 Td (Gestion almacen de productos) Tj ET
+0.35 g 40 758 532 0.6 re f
+BT /F1 8 Tf 470 24 Td (1 / 6) Tj ET
+BT /F1 10 Tf 40 742 Td
+/F2 11 Tf (Guía Gestión almacén de productos - Manual para novatos) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Fecha: 2026-12-08 \(Europe/Madrid\) · Release 1.0.0) Tj
+0 -13 Td /F1 10 Tf (Producto: GestionAlmacenProductos \(cliente PC WPF + Android\)) Tj
+0 -13 Td /F1 10 Tf (Público: quien no sabe logística ni códigos GS1.) Tj
+0 -13 Td /F1 10 Tf (Fuente: docs/es/Guia-Gestion-Almacen-Productos.md · PDF:) Tj
+0 -13 Td /F1 10 Tf (docs/Guia-Gestion-Almacen-Productos.pdf) Tj
+0 -13 Td /F1 10 Tf (Servidor: Logi Compass - guía docs/es/Guia-Logi-Compass.md \(en el repo logi-compass\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (UI amigable: menú lateral, formulario de ubicar, \(i\) en cada campo y pantalla crítica.) Tj
+0 -13 Td /F1 10 Tf (El stock vive en Logi Compass; esta app es la cara del almacén de productos \(mapa +) Tj
+0 -13 Td /F1 10 Tf (ubicar/sacar\).) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (Índice) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (1. Antes de empezar\(#a-antes-de-empezar\)) Tj
+0 -13 Td /F1 10 Tf (2. Glosario\(#b-glosario\)) Tj
+0 -13 Td /F1 10 Tf (3. Relación con Logi Compass\(#b2-relación-con-logi-compass\)) Tj
+0 -13 Td /F1 10 Tf (4. Pantallas una a una\(#c-pantallas-una-a-una\)) Tj
+0 -13 Td /F1 10 Tf (5. Flujos de punta a punta\(#d-flujos-de-punta-a-punta\)) Tj
+0 -13 Td /F1 10 Tf (6. Anexo\(#e-anexo\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (A. Antes de empezar) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (A.1 Qué es) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (GestionAlmacenProductos es la consola de almacén para artículos con código de barras \(EAN,) Tj
+0 -13 Td /F1 10 Tf (DUN, GS1...\).) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Pieza  Qué hace) Tj
+0 -13 Td /F1 10 Tf (PC \(oficina\)  Login, crear almacenes, mapa, ubicar, mover ocupante, sacar, historial,) Tj
+0 -13 Td /F1 10 Tf (registros, chat, inventario Logi, marca) Tj
+0 -13 Td /F1 10 Tf (Android \(campo\)  Login, catálogo import, leer GS1/cámara, ubicar \(cantidad/lote\), sacar) Tj
+0 -13 Td /F1 10 Tf (plaza, chat) Tj
+0 -13 Td /F1 10 Tf (Logi Compass  Materiales, códigos, stock, auditoría, chat multi-app, aduanas, compras/ventas) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (No mezcla campas de vehículos: solo sitios con tipo Almacén.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (A.2 Requisitos) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (1. Servidor Logi Compass en marcha \(API típica http://127.0.0.1:5088\).) Tj
+0 -13 Td /F1 10 Tf (2. Migración de códigos de barras aplicada en Logi.) Tj
+0 -13 Td /F1 10 Tf (3. Usuario con permisos de almacén / stock \(y opcionales de auditoría / usuarios\).) Tj
+0 -13 Td /F1 10 Tf () Tj
+ET
+
+endstream
+endobj
+4 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 3 0 R /Resources << /Font << /F1 15 0 R /F2 16 0 R >> >> >>endobj
+5 0 obj<< /Length 3564 >>stream
+BT /F2 11 Tf 40 770 Td (Gestion almacen de productos) Tj ET
+0.35 g 40 758 532 0.6 re f
+BT /F1 8 Tf 470 24 Td (2 / 6) Tj ET
+BT /F1 10 Tf 40 742 Td
+/F2 11 Tf (A.3 Arranque) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (1. Arranque Servidor Logi.) Tj
+0 -13 Td /F1 10 Tf (2. Abra GestionAlmacenProductos.PC.exe \(o la APK\).) Tj
+0 -13 Td /F1 10 Tf (3. En Conexión: URL + usuario + contraseña ? Entrar.) Tj
+0 -13 Td /F1 10 Tf (4. Pulse \(i\) junto al título o a cada campo si no entiende un concepto.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (A.4 Primera vez \(cero datos\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (1. Almacenes ? crear uno \(nombre, filas × columnas\). Se crean ubicaciones en Logi.) Tj
+0 -13 Td /F1 10 Tf (2. Opcional en Logi Maestros ? Materiales ? Códigos...: asociar EAN/DUN.) Tj
+0 -13 Td /F1 10 Tf (3. Estado ? Leer código o escribir EAN/DUN ? fila/puesto ? Ubicar.) Tj
+0 -13 Td /F1 10 Tf (4. Si el código no existía, se da de alta al ubicar.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (A.5 Catálogo de la app \(PC ? móvil\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (El catálogo \(catalog.json\) es local por dispositivo. Los operarios solo ven) Tj
+0 -13 Td /F1 10 Tf (almacenes/materiales incluidos.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (1. En PC \(Admin/Gerente\): Catálogo ? marcar almacenes/materiales ? Guardar.) Tj
+0 -13 Td /F1 10 Tf (2. Exportar... ? guarda catalog.json y lo copia al portapapeles.) Tj
+0 -13 Td /F1 10 Tf (3. En Android: Catálogo ? pegar JSON o abrir el archivo ? Importar.) Tj
+0 -13 Td /F1 10 Tf (4. Sin importar, un operario en el móvil verá cero almacenes.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (A.6 Confirmación e idempotencia) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Ubicar, liberar plaza, crear almacén, herramientas de inventario \(reconciliar / borrar) Tj
+0 -13 Td /F1 10 Tf (código / postear conteo\), importar catálogo, reset de marca y logout piden confirmación,) Tj
+0 -13 Td /F1 10 Tf (bloquean el botón en vuelo y muestran OK al terminar. Los movimientos de stock llevan) Tj
+0 -13 Td /F1 10 Tf (Idempotency-Key por acción de negocio \(retry 401 reutiliza la misma key\).) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (A.7 Chat entre apps) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (El Chat usa la API/hub de Logi \(/api/v1/internal/chat/*, /hubs/chat\). Productos y Vehículos) Tj
+0 -13 Td /F1 10 Tf (\(y otras apps\) hablan entre sí vía el servidor; no hay P2P. Permisos: Chat.Read \(ver\) y) Tj
+0 -13 Td /F1 10 Tf (Chat.Post \(enviar/DM\). Cada mensaje muestra el origen \(clientApp: productos / vehiculos\).) Tj
+0 -13 Td /F1 10 Tf (Tras renovar el token JWT, el hub se reengancha solo.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Tras el login, la app se suscribe a todos los canales visibles del hub para toasts/badges;) Tj
+0 -13 Td /F1 10 Tf (cambiar o cerrar la ventana de chat solo cambia el historial REST del canal activo \(no corta) Tj
+0 -13 Td /F1 10 Tf (las notificaciones en vivo\). El hub vive en el puerto interno \(5088\), no en el portal.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (A.8 Inventario Logi \(PC\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Botón Inventario: bajo mínimo, reconciliar stock, listar lotes, listar/borrar códigos de) Tj
+0 -13 Td /F1 10 Tf (barras \(elige el código en el combo\), crear conteo cíclico y postearlo \(con) Tj
+0 -13 Td /F1 10 Tf (Idempotency-Key\). La alta de lotes se hace en Logi \(p.ej. recepción\); esta app lista y usa) Tj
+0 -13 Td /F1 10 Tf (el lote al ubicar.) Tj
+ET
+
+endstream
+endobj
+6 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 5 0 R /Resources << /Font << /F1 15 0 R /F2 16 0 R >> >> >>endobj
+7 0 obj<< /Length 3368 >>stream
+BT /F2 11 Tf 40 770 Td (Gestion almacen de productos) Tj ET
+0.35 g 40 758 532 0.6 re f
+BT /F1 8 Tf 470 24 Td (3 / 6) Tj ET
+BT /F1 10 Tf 40 742 Td
+/F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (B. Glosario) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Término  En corto) Tj
+0 -13 Td /F1 10 Tf (EAN-13 / GTIN-13  13 dígitos de la unidad de consumo \(lo que suele llevar el producto) Tj
+0 -13 Td /F1 10 Tf (suelto\).) Tj
+0 -13 Td /F1 10 Tf (DUN-14 / GTIN-14  14 dígitos de la caja / unidad logística.) Tj
+0 -13 Td /F1 10 Tf (ITF-14  Cómo se imprime el DUN-14 en barras. No es un «EAN-14» oficial.) Tj
+0 -13 Td /F1 10 Tf (GTIN  Familia de códigos 8-14 dígitos con dígito de control.) Tj
+0 -13 Td /F1 10 Tf (GS1-128  Código con datos extra: lote \(AI 10\), caducidad \(17\), cantidad \(30/37\)...) Tj
+0 -13 Td /F1 10 Tf (SSCC  Código de bulto de expedición. No se ubica como artículo en una plaza.) Tj
+0 -13 Td /F1 10 Tf (Plaza / fila / puesto  Hueco en la rejilla del almacén.) Tj
+0 -13 Td /F1 10 Tf (Ubicar / Corregir  Poner o ajustar cantidad en una plaza \(movimiento en Logi\).) Tj
+0 -13 Td /F1 10 Tf (Sacar  Vaciar la plaza \(stock vuelve a la raíz del almacén\).) Tj
+0 -13 Td /F1 10 Tf (Mover a  Si la plaza está ocupada por otro artículo, destino libre para el ocupante.) Tj
+0 -13 Td /F1 10 Tf (\(i\)  Botón de ayuda: qué es, para qué sirve, error típico.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (B2. Relación con Logi Compass) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (En Logi Compass  En esta app) Tj
+0 -13 Td /F1 10 Tf (Maestros / Códigos... / RF  Registro y lectura GS1 del artículo) Tj
+0 -13 Td /F1 10 Tf (Stock y ubicaciones  Mapa + ubicar / sacar) Tj
+0 -13 Td /F1 10 Tf (Auditoría  Prefijo productos: en motivos de movimiento) Tj
+0 -13 Td /F1 10 Tf (Tipo Campa / Nave  No se listan aquí) Tj
+0 -13 Td /F1 10 Tf (Tipo Almacen  Sí: solo estos almacenes) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (C. Pantallas una a una) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Pulse \(i\) en el título de cada pantalla o en el campo.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Pantalla  Para qué  Cómo empezar) Tj
+0 -13 Td /F1 10 Tf (Conexión  URL Logi, login, permisos visibles  Probar servidor ? Entrar) Tj
+0 -13 Td /F1 10 Tf (Almacenes  Crear rejilla Almacen \(filas×columnas\)  Nombre + filas + columnas ? Crear) Tj
+0 -13 Td /F1 10 Tf (Estado  KPI, formulario ubicar/sacar, lista actual  Leer código o rellenar EAN/DUN) Tj
+0 -13 Td /F1 10 Tf (Etiquetas  Etiqueta global GS1 \(toda la ficha\) o simbología suelta; pegatina / A6-A5 / DIN) Tj
+0 -13 Td /F1 10 Tf (A4  Leer código ? modo/estilo/orientación ? tamaño ? vista previa ? Imprimir) Tj
+0 -13 Td /F1 10 Tf (Mapa  Vista visual libres/ocupados y zonas  Orientarse; el stock se mueve en Estado) Tj
+0 -13 Td /F1 10 Tf (Historial  Movimientos ubicar/sacar de la app  Filtrar por EAN/descripción) Tj
+0 -13 Td /F1 10 Tf (Registros  Aparcamientos + auditoría Logi \(si permiso\)  Filtrar / exportar CSV-JSON) Tj
+0 -13 Td /F1 10 Tf (Usuarios  Lectura de usuarios Logi  Requiere User.Read) Tj
+0 -13 Td /F1 10 Tf (Empresa  Marca white-label \(nombre, logo, colores\)  Carpeta branding/ o editor) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (C.1 Ubicar \(detalle\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+ET
+
+endstream
+endobj
+8 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 15 0 R /F2 16 0 R >> >> >>endobj
+9 0 obj<< /Length 3078 >>stream
+BT /F2 11 Tf 40 770 Td (Gestion almacen de productos) Tj ET
+0.35 g 40 758 532 0.6 re f
+BT /F1 8 Tf 470 24 Td (4 / 6) Tj ET
+BT /F1 10 Tf 40 742 Td
+/F1 10 Tf (1. Almacén del tipo Almacen.) Tj
+0 -13 Td /F1 10 Tf (2. EAN-13 y/o DUN-14 \(basta uno válido\).) Tj
+0 -13 Td /F1 10 Tf (3. Descripción \(obligatoria si el código es nuevo\).) Tj
+0 -13 Td /F1 10 Tf (4. Cantidad, fila, puesto.) Tj
+0 -13 Td /F1 10 Tf (5. Si sale plaza ocupada ? Mover a fila/puesto libres.) Tj
+0 -13 Td /F1 10 Tf (6. Ubicar / Corregir.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Al cambiar el lote, la cantidad que se propone es la de ese lote, no la suma de la plaza. Si) Tj
+0 -13 Td /F1 10 Tf (el EAN o el DUN ya pertenece a otro artículo, no se ubica: hay que usar el código de ese) Tj
+0 -13 Td /F1 10 Tf (artículo o dar de alta otro código.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Leer código: pregunta a Logi; puede rellenar lote/caducidad en notas si viene en GS1-128.) Tj
+0 -13 Td /F1 10 Tf (SSCC: mensaje de bulto; no use Ubicar como si fuera un EAN.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (C.2 Etiquetas \(oficina\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (Modo etiqueta global \(recomendado\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (1. Lea código para resolver el material en Logi \(obligatorio: hace falta el materialId\).) Tj
+0 -13 Td /F1 10 Tf (2. Modo Etiqueta global \(GS1\) ? estilo:) Tj
+0 -13 Td /F1 10 Tf (   - Pasaporte - todo lo rellenado \(nombre, código, UoM, EAN, DUN/pack, HS, origen...\).) Tj
+0 -13 Td /F1 10 Tf (   - Trade item - unidad de venta.) Tj
+0 -13 Td /F1 10 Tf (   - Caja / outer - ITF-14.) Tj
+0 -13 Td /F1 10 Tf (   - Unidad logística - SSCC abajo \(norma GS1\).) Tj
+0 -13 Td /F1 10 Tf (3. Orientación vertical u horizontal \(landscape: texto a la izquierda, códigos a la) Tj
+0 -13 Td /F1 10 Tf (derecha\).) Tj
+0 -13 Td /F1 10 Tf (4. Tamaño \(50×30 ... A6/A5 GS1, 100×150, 4×6 in, DIN A4 o mm libres\). La tipografía se ajusta) Tj
+0 -13 Td /F1 10 Tf (sola; si no cabe, la app ofrece el tamaño recomendado.) Tj
+0 -13 Td /F1 10 Tf (5. Vista previa ? Imprimir... \(Windows\).) Tj
+0 -13 Td /F1 10 Tf (El PNG compuesto lo genera Logi \(/materials/{id}/label.png\).) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (Modo simbología suelta) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (1. Pegue o lea un código.) Tj
+0 -13 Td /F1 10 Tf (2. Elija simbología \(auto: 13?EAN-13, 14?ITF-14/DUN\) y tamaño.) Tj
+0 -13 Td /F1 10 Tf (3. Vista previa ? Imprimir. Logi solo pinta el código \(/labels.png\); esta pantalla añade) Tj
+0 -13 Td /F1 10 Tf (textos locales.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (C.3 Android) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Misma idea en campo: EAN/DUN + fila/puesto + enviar.) Tj
+0 -13 Td /F1 10 Tf (Sacar, mover ocupante, crear almacenes e imprimir etiquetas ? consola PC.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (D. Flujos de punta a punta) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (D.1 Primera ubicación con EAN-13) Tj
+ET
+
+endstream
+endobj
+10 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 9 0 R /Resources << /Font << /F1 15 0 R /F2 16 0 R >> >> >>endobj
+11 0 obj<< /Length 2728 >>stream
+BT /F2 11 Tf 40 770 Td (Gestion almacen de productos) Tj ET
+0.35 g 40 758 532 0.6 re f
+BT /F1 8 Tf 470 24 Td (5 / 6) Tj ET
+BT /F1 10 Tf 40 742 Td
+/F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (1. Conexión ? login.) Tj
+0 -13 Td /F1 10 Tf (2. Crear almacén 3×5.) Tj
+0 -13 Td /F1 10 Tf (3. Estado ? pegar EAN-13 válido ? descripción ? fila 1 puesto 1 ? Ubicar.) Tj
+0 -13 Td /F1 10 Tf (4. Comprobar en lista/mapa.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (D.2 Caja con DUN-14) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (1. Indicar DUN-14 \(14 dígitos\).) Tj
+0 -13 Td /F1 10 Tf (2. Cantidad = unidades que deja en la plaza \(p. ej. 12 si es una caja de 12 y así lo) Tj
+0 -13 Td /F1 10 Tf (quiere\).) Tj
+0 -13 Td /F1 10 Tf (3. Ubicar.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (D.3 GS1-128 con lote / caducidad) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (1. Leer código con cadena \(01\)...\(10\)LOTE\(17\)AAMMDD....) Tj
+0 -13 Td /F1 10 Tf (2. Revisar notas/lote rellenados.) Tj
+0 -13 Td /F1 10 Tf (3. Completar plaza ? Ubicar.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (D.4 Plaza ocupada) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (1. Ubicar en una plaza que ya tiene otro artículo.) Tj
+0 -13 Td /F1 10 Tf (2. Error ? rellenar Mover a con plaza libre.) Tj
+0 -13 Td /F1 10 Tf (3. Volver a Ubicar: el ocupante se traslada y el nuevo queda en la plaza.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (D.5 Sacar) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (1. Fila y puesto del artículo.) Tj
+0 -13 Td /F1 10 Tf (2. Si hay un código escrito, se saca solo ese artículo. Si el código está vacío, la) Tj
+0 -13 Td /F1 10 Tf (confirmación de toda la plaza vacía la celda.) Tj
+0 -13 Td /F1 10 Tf (3. Sacar de la plaza ? confirmar.) Tj
+0 -13 Td /F1 10 Tf (4. La plaza queda libre del artículo sacado \(o entera, si se confirmó toda la plaza\).) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (D.6 Historial y export) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (1. Historial: movimientos de esta app.) Tj
+0 -13 Td /F1 10 Tf (2. Registros: con Audit.Verify, más eventos Logi + export.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (D.7 Imprimir etiqueta global / EAN / DUN) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (1. Etiquetas ? Leer código \(material Logi\).) Tj
+0 -13 Td /F1 10 Tf (2. Modo Etiqueta global ? estilo Pasaporte ? orientación vertical ? medio 100×150 \(o A6\).) Tj
+0 -13 Td /F1 10 Tf (3. Vista previa \(debe mostrar nombre, UoM, EAN, DUN si existen\) ? Imprimir.) Tj
+0 -13 Td /F1 10 Tf (4. Alternativa: modo simbología suelta para un solo EAN-13/ITF-14 en pegatina 50×30.) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (---) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (E. Anexo) Tj
+ET
+
+endstream
+endobj
+12 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 11 0 R /Resources << /Font << /F1 15 0 R /F2 16 0 R >> >> >>endobj
+13 0 obj<< /Length 2339 >>stream
+BT /F2 11 Tf 40 770 Td (Gestion almacen de productos) Tj ET
+0.35 g 40 758 532 0.6 re f
+BT /F1 8 Tf 470 24 Td (6 / 6) Tj ET
+BT /F1 10 Tf 40 742 Td
+/F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (E.1 Checklist día 1) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (- Servidor Logi en marcha) Tj
+0 -13 Td /F1 10 Tf (- Login OK en Productos) Tj
+0 -13 Td /F1 10 Tf (- Almacén tipo Almacen creado) Tj
+0 -13 Td /F1 10 Tf (- Primera ubicación EAN o DUN) Tj
+0 -13 Td /F1 10 Tf (- Probar Leer código) Tj
+0 -13 Td /F1 10 Tf (- Probar plaza ocupada + Mover a) Tj
+0 -13 Td /F1 10 Tf (- Probar Sacar) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (E.2 Permisos útiles \(Logi\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Acción en la app  Permiso típico en Logi) Tj
+0 -13 Td /F1 10 Tf (Crear almacén / ubicaciones  Warehouse / Location) Tj
+0 -13 Td /F1 10 Tf (Ubicar / sacar / mover  Stock) Tj
+0 -13 Td /F1 10 Tf (Ver usuarios  User.Read) Tj
+0 -13 Td /F1 10 Tf (Exportar auditoría completa  Audit.Verify) Tj
+0 -13 Td /F1 10 Tf (Marca  Gestión local \(PC\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (E.3 Errores frecuentes) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Mensaje  Qué hacer) Tj
+0 -13 Td /F1 10 Tf (Código EAN/DUN inválido  13 o 14 dígitos con dígito de control correcto) Tj
+0 -13 Td /F1 10 Tf (Plaza ocupada  Rellenar «Mover a» con plaza libre) Tj
+0 -13 Td /F1 10 Tf (Destino ocupado  Elegir otra plaza libre) Tj
+0 -13 Td /F1 10 Tf (SSCC  No ubicar como artículo; es bulto) Tj
+0 -13 Td /F1 10 Tf (Sin sesión / 403  Login o pedir rango/permisos en Logi) Tj
+0 -13 Td /F1 10 Tf (Servidor no responde  Arrancar Host; revisar URL/puerto) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (E.4 Fuera de alcance) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (Compras, ventas, picking de pedidos, facturas, Studio SAP ? Logi Compass \(guía novatos del) Tj
+0 -13 Td /F1 10 Tf (servidor\).) Tj
+0 -13 Td /F1 10 Tf (Campas de vehículos ? GestionAlmacenVehiculos \(otro programa\).) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F2 11 Tf (E.5 Ayuda \(i\)) Tj
+0 -13 Td /F1 10 Tf () Tj
+0 -13 Td /F1 10 Tf (En el PC, el botón circular i abre un texto corto: qué es, utilidad, cuándo usarlo y error) Tj
+0 -13 Td /F1 10 Tf (típico.) Tj
+0 -13 Td /F1 10 Tf (Úselo siempre que un campo \(EAN, DUN, Mover a...\) no le resulte familiar.) Tj
+0 -13 Td /F1 10 Tf () Tj
+ET
+
+endstream
+endobj
+14 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 13 0 R /Resources << /Font << /F1 15 0 R /F2 16 0 R >> >> >>endobj
+15 0 obj<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>endobj
+16 0 obj<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>endobj
+xref
+0 17
+0000000000 65535 f 
+0000000009 00000 n 
+0000000056 00000 n 
+0000000144 00000 n 
+0000003133 00000 n 
+0000003269 00000 n 
+0000006883 00000 n 
+0000007019 00000 n 
+0000010437 00000 n 
+0000010573 00000 n 
+0000013701 00000 n 
+0000013838 00000 n 
+0000016617 00000 n 
+0000016755 00000 n 
+0000019145 00000 n 
+0000019283 00000 n 
+0000019379 00000 n 
+trailer<< /Size 17 /Root 1 0 R >>
+startxref
+19480
+%%EOF
