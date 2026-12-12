@@ -147,6 +147,7 @@ public static class LogiApiPaths
 
     public const string ChatChannels = "/api/v1/internal/chat/channels";
     public const string ChatDirect = "/api/v1/internal/chat/direct";
+    public const string FloorPresence = "/api/v1/internal/floor/presence";
     public const string ChatHub = "/hubs/chat";
 
     public static string ChatMessages(Guid channelId) =>
@@ -154,6 +155,14 @@ public static class LogiApiPaths
 
     public static string ChatRead(Guid channelId) =>
         $"/api/v1/internal/chat/channels/{channelId:D}/read";
+}
+
+public sealed class FloorPresenceDto
+{
+    public Guid UserId { get; set; }
+    public string Department { get; set; } = "";
+    public string ClientApp { get; set; } = "";
+    public DateTimeOffset SeenUtc { get; set; }
 }
 
 public sealed class ChatChannelDto

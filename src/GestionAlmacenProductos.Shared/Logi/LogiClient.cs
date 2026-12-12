@@ -824,6 +824,11 @@ public sealed class LogiClient : IDisposable
         }
     }
 
+    public async Task<List<FloorPresenceDto>> ListFloorPresenceAsync(CancellationToken ct = default)
+    {
+        return await GetJsonAuthAsync<List<FloorPresenceDto>>(LogiApiPaths.FloorPresence, ct) ?? [];
+    }
+
     public async Task<ChatChannelDto> OpenDirectChatAsync(Guid otherUserId, CancellationToken ct = default)
     {
         var res = await SendAuthAsync(
@@ -1107,6 +1112,13 @@ public sealed class ScanHit
     public int? BaseUnits { get; set; }
     public string? Sscc { get; set; }
     public string? CommodityCode { get; set; }
+    public decimal? NetKilograms { get; set; }
+    public decimal? LengthCentimetres { get; set; }
+    public decimal? WidthCentimetres { get; set; }
+    public decimal? HeightCentimetres { get; set; }
+    public decimal? Celsius { get; set; }
+    public bool? Stable { get; set; }
+    public string? Epc { get; set; }
 }
 
 public sealed class GlobalLabelFitException : Exception

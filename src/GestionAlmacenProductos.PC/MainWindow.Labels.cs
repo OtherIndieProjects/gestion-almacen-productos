@@ -96,6 +96,12 @@ public partial class MainWindow
                 return;
             }
 
+            if (hit.Kind is "Scale" or "Dimensioner" or "Infrared" or "Rfid")
+            {
+                LabelStatusText.Text = string.IsNullOrWhiteSpace(hit.ResolvedLabel) ? hit.Kind : hit.ResolvedLabel;
+                return;
+            }
+
             _labelMaterialId = hit.ResolvedId;
             _labelSscc = hit.Sscc;
 

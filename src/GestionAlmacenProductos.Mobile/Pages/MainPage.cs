@@ -762,6 +762,13 @@ public class MainPage : ContentPage
                 return;
             }
 
+            if (hit.Kind is "Scale" or "Dimensioner" or "Infrared" or "Rfid")
+            {
+                _status.TextColor = hit.Stable == false ? Color.FromArgb("#B45309") : Color.FromArgb("#15803D");
+                _status.Text = string.IsNullOrWhiteSpace(hit.ResolvedLabel) ? hit.Kind : hit.ResolvedLabel;
+                return;
+            }
+
             if (string.Equals(hit.Kind, "SSCC", StringComparison.OrdinalIgnoreCase))
             {
                 _status.TextColor = Color.FromArgb("#B45309");
@@ -841,6 +848,12 @@ public class MainPage : ContentPage
             try
             {
                 var hit = await _api.ScanAsync(code);
+                if (hit?.Kind is "Scale" or "Dimensioner" or "Infrared" or "Rfid")
+                {
+                    _status.Text = string.IsNullOrWhiteSpace(hit.ResolvedLabel) ? hit.Kind : hit.ResolvedLabel;
+                    return;
+                }
+
                 if (hit?.ResolvedId is Guid resolved
                     && resolved != Guid.Empty
                     && !string.Equals(hit.Kind, "SSCC", StringComparison.OrdinalIgnoreCase))
