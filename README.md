@@ -31,6 +31,8 @@ En el PC, el botón **(i)** explica cada pantalla y campo (qué es, para qué si
 
 En el PC: **Ubicaciones** (mapa, Excel Layout/Ocupación/Plano), leer un código, ubicar cantidad, mover/sacar, historial, **Chat** (mediado por Logi, compatible con GestionAlmacenVehiculos), **Inventario** (bajo mínimo, reconcile, lotes, barcodes, conteos) e **imprimir etiquetas** (EAN/DUN/GS1/QR). El Excel importa solo diseño de zonas (nunca stock).
 
+La primera vez el puesto pide el tipo de producto: genéricos, alimentación, químicos o farmacia. Se cambia en **Tipo de producto**. **Ficha y frío** guarda temperatura, alérgenos, ONU, clase de almacenamiento o serie, según ese tipo. En **Almacenes**, al elegir un hueco, se guarda su zona: temperatura, sin alérgeno, clase y cantidad máxima.
+
 **Catálogo local** (`catalog.json`): limita qué almacenes/materiales ven los operarios. En PC, Admin/Gerente puede editar y **Exportar** el JSON; en Android, **Catálogo → Importar** (pegar o archivo). Sin importar, el móvil del operario verá cero almacenes. Los almacenes usan `SiteKind = Almacen` (no campas de vehículos).
 
 API de aplicación: `WarehousePlacementMapper.PutawayAsync` / `ClearSlotAsync` (vocabulario de producto). Móvil: `ApiClient.PlaceProductAsync` → putaway; `ScanAsync` → `/rf/scan`.
