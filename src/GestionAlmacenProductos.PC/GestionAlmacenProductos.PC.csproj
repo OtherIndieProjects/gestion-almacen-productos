@@ -7,12 +7,13 @@
     <UseWPF>true</UseWPF>
     <RootNamespace>GestionAlmacenProductos.PC</RootNamespace>
     <AssemblyName>GestionAlmacenProductos.PC</AssemblyName>
-    <Product>Productos PC</Product>
-    <Company></Company>
-    <Description>Ubicación de productos en almacén (PC) para Logi Compass</Description>
-    <Version>1.1.0</Version>
-    <FileVersion>1.1.0.0</FileVersion>
-    <AssemblyVersion>1.1.0.0</AssemblyVersion>
+    <Product>GestionAlmacenProductos</Product>
+    <Company>OtherIndieProjects</Company>
+    <Description>Ubicación de productos en almacén (PC) para LogiCompass</Description>
+    <ApplicationIcon>Assets\GestionAlmacenProductos.ico</ApplicationIcon>
+    <Version>1.2.0</Version>
+    <FileVersion>1.2.0.0</FileVersion>
+    <AssemblyVersion>1.2.0.0</AssemblyVersion>
   </PropertyGroup>
 
   <ItemGroup>

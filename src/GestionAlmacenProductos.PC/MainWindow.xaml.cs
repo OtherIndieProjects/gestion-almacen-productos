@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Text.Json;
 using System.Globalization;
 using System.Diagnostics;
 using System.IO;
@@ -92,8 +93,12 @@ public partial class MainWindow : Window
             if (!IsLoaded) return;
             _ = RefreshDataAsync();
         };
-        _refreshTimer.Tick += async (_, _) => await RefreshDataAsync();
         _rt.ChatHub.MessageReceived += OnSessionChatMessage;
+        _rt.OpsHub.StockChanged += () => Dispatcher.InvokeAsync(async () =>
+        {
+            _rt.Client.ForgetStock();
+            await RefreshDataAsync();
+        });
         ChatToast.Handler = (title, body) => ShowActionStatus($"{title}: {body}", ok: true);
         InitMapUi();
         InitLabelsUi();
@@ -223,8 +228,240 @@ public partial class MainWindow : Window
             }
             catch { /* ignore */ }
         }
-        _refreshTimer.Start();
+        _ = _rt.OpsHub.ConnectAsync();
+        if (string.IsNullOrWhiteSpace(_rt.Settings.ProductProfile))
+        {
+            NavProfile.IsChecked = true;
+        }
+
+        ApplySectorVisibility();
     }
+
+    private void ChooseProfile_Click(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Button button || button.Tag is not string profile)
+        {
+            return;
+        }
+
+        _rt.Settings.ProductProfile = profile;
+        _rt.Settings.Save();
+        ProfileCurrentText.Text = "Tipo actual: " + profile;
+        ApplySectorVisibility();
+    }
+
+    private void ApplySectorVisibility()
+    {
+        var profile = _rt.Settings.ProductProfile;
+        SectorFoodFields.Visibility = ProductProfile.ShowsFood(profile) ? Visibility.Visible : Visibility.Collapsed;
+        SectorChemicalFields.Visibility = ProductProfile.ShowsChemical(profile) ? Visibility.Visible : Visibility.Collapsed;
+        SectorSerialFields.Visibility = ProductProfile.ShowsSerial(profile) ? Visibility.Visible : Visibility.Collapsed;
+        var cold = ProductProfile.ShowsCold(profile);
+        SectorColdFields.Visibility = cold ? Visibility.Visible : Visibility.Collapsed;
+        SectorColdActions.Visibility = cold ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private async Task LoadSectorAsync()
+    {
+        if (!_rt.Client.IsAuthenticated)
+        {
+            return;
+        }
+
+        ApplySectorVisibility();
+        try
+        {
+            SectorMaterialBox.ItemsSource = await _rt.Client.ListMaterialsAsync();
+            var devices = await _rt.Client.ListDevicesAsync("productos");
+            SectorDeviceBox.ItemsSource = devices;
+            if (_warehouses.Count > 0)
+            {
+                SectorLocationBox.ItemsSource = await _rt.Client.ListLocationsAsync(_warehouses[0].Id);
+            }
+
+            var rows = await _rt.Client.ListOpenExcursionsAsync();
+            ExcursionGrid.ItemsSource = rows;
+            SectorStatusText.Text = rows.Count == 0 ? "No hay excursiones abiertas." : "";
+        }
+        catch (Exception ex)
+        {
+            SectorStatusText.Text = ex.Message;
+        }
+    }
+
+    private async void SaveSector_Click(object sender, RoutedEventArgs e)
+    {
+        if (SectorMaterialBox.SelectedItem is not LogiMaterialRow material)
+        {
+            SectorStatusText.Text = "Elige un material.";
+            return;
+        }
+
+        try
+        {
+            var current = await _rt.Client.GetHandlingAsync(material.Id);
+            var profile = _rt.Settings.ProductProfile;
+            await _rt.Client.SaveHandlingAsync(material.Id, new
+            {
+                tempClass = (SectorTempBox.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? JsonText(current, "tempClass"),
+                minCelsius = ParseDec(SectorMinBox.Text) ?? JsonDec(current, "minCelsius"),
+                maxCelsius = ParseDec(SectorMaxBox.Text) ?? JsonDec(current, "maxCelsius"),
+                maxMinutesOut = int.TryParse(SectorMinutesBox.Text, out var minutes) ? minutes : JsonInt(current, "maxMinutesOut"),
+                minHumidity = JsonDec(current, "minHumidity"),
+                maxHumidity = JsonDec(current, "maxHumidity"),
+                allergens = ProductProfile.ShowsFood(profile) ? Empty(SectorAllergensBox.Text) : JsonText(current, "allergenList"),
+                catchWeight = ProductProfile.ShowsFood(profile) ? SectorCatchBox.IsChecked == true : JsonBool(current, "catchWeight"),
+                requiresSerial = ProductProfile.ShowsSerial(profile) ? SectorSerialBox.Text.Trim().Length > 0 : JsonBool(current, "requiresSerial"),
+                unNumber = ProductProfile.ShowsChemical(profile) ? Empty(SectorUnBox.Text) : JsonText(current, "unNumber"),
+                shippingName = ProductProfile.ShowsChemical(profile) ? Empty(SectorShippingBox.Text) : JsonText(current, "shippingName"),
+                technicalName = JsonText(current, "technicalName"),
+                adrClass = JsonText(current, "adrClass"),
+                subsidiaryHazard = JsonText(current, "subsidiaryHazard"),
+                classificationCode = JsonText(current, "classificationCode"),
+                labels = JsonText(current, "labels"),
+                packingGroup = JsonText(current, "packingGroup"),
+                limitedQuantity = JsonText(current, "limitedQuantity"),
+                exceptedQuantity = JsonText(current, "exceptedQuantity"),
+                transportCategory = JsonInt(current, "transportCategory"),
+                tunnelCode = JsonText(current, "tunnelCode"),
+                kemlerNumber = JsonText(current, "kemlerNumber"),
+                environmentallyHazardous = JsonBool(current, "environmentallyHazardous"),
+                casNumber = JsonText(current, "casNumber"),
+                ecNumber = JsonText(current, "ecNumber"),
+                signalWord = JsonText(current, "signalWord"),
+                hazardStatements = JsonText(current, "hazardStatements"),
+                precautionaryStatements = JsonText(current, "precautionaryStatements"),
+                pictograms = JsonText(current, "pictograms"),
+                storageClass = ProductProfile.ShowsChemical(profile) ? Empty(SectorStorageBox.Text) : JsonText(current, "storageClass"),
+                waterHazardClass = JsonText(current, "waterHazardClass"),
+                flashPointC = JsonDec(current, "flashPointC"),
+                physicalState = JsonText(current, "physicalState"),
+                sdsReference = JsonText(current, "sdsReference"),
+                sdsRevision = JsonText(current, "sdsRevision"),
+            });
+            if (SectorSerialBox.Text.Trim().Length > 0)
+            {
+                await _rt.Client.SetSerialAsync(material.Id, SectorSerialBox.Text.Trim(), "stored");
+            }
+
+            SectorStatusText.Text = "Ficha guardada.";
+        }
+        catch (Exception ex)
+        {
+            SectorStatusText.Text = ex.Message;
+        }
+    }
+
+    private async void BindSensor_Click(object sender, RoutedEventArgs e)
+    {
+        if (SectorDeviceBox.SelectedItem is not DevicePick device || SectorLocationBox.SelectedItem is not LogiLocationRow location)
+        {
+            SectorStatusText.Text = "Elige la sonda y el hueco.";
+            return;
+        }
+
+        try
+        {
+            await _rt.Client.BindSensorAsync(device.Id, location.Id);
+            SectorStatusText.Text = "Sonda atada a " + location.Code + ".";
+        }
+        catch (Exception ex)
+        {
+            SectorStatusText.Text = ex.Message;
+        }
+    }
+
+    private async void AddReading_Click(object sender, RoutedEventArgs e)
+    {
+        SectorStatusText.Text = "La lectura usa la sonda ya atada. Ata primero dispositivo y hueco, y anota los grados.";
+        if (SectorDeviceBox.SelectedItem is not DevicePick || SectorLocationBox.SelectedItem is not LogiLocationRow location)
+        {
+            return;
+        }
+
+        if (!decimal.TryParse(SectorCelsiusBox.Text.Trim(), System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture, out var celsius))
+        {
+            SectorStatusText.Text = "Indica los grados.";
+            return;
+        }
+
+        try
+        {
+            var sensorId = await _rt.Client.BindSensorAsync(((DevicePick)SectorDeviceBox.SelectedItem).Id, location.Id);
+            await _rt.Client.AddReadingAsync(sensorId, celsius, null);
+            ExcursionGrid.ItemsSource = await _rt.Client.ListOpenExcursionsAsync();
+            SectorStatusText.Text = "Lectura registrada.";
+        }
+        catch (Exception ex)
+        {
+            SectorStatusText.Text = ex.Message;
+        }
+    }
+
+    private async void WarehousesGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (WarehousesGrid.SelectedItem is not WarehouseRowVm warehouse || !_rt.Client.IsAuthenticated)
+        {
+            return;
+        }
+
+        try
+        {
+            ZoneLocationBox.ItemsSource = await _rt.Client.ListLocationsAsync(warehouse.Id);
+        }
+        catch (Exception ex)
+        {
+            ActionStatusText.Text = ex.Message;
+            ActionStatusText.Visibility = Visibility.Visible;
+        }
+    }
+
+    private async void SaveZone_Click(object sender, RoutedEventArgs e)
+    {
+        if (ZoneLocationBox.SelectedItem is not LogiLocationRow location)
+        {
+            return;
+        }
+
+        try
+        {
+            await _rt.Client.SaveLocationHandlingAsync(location.Id, new
+            {
+                tempClass = (ZoneTempBox.SelectedItem as ComboBoxItem)?.Content?.ToString(),
+                allergenFree = ZoneAllergenFreeBox.IsChecked == true,
+                storageClass = Empty(ZoneStorageBox.Text),
+                maxQuantity = ParseDec(ZoneMaxBox.Text),
+            });
+            ActionStatusText.Text = "Zona guardada.";
+            ActionStatusText.Visibility = Visibility.Visible;
+        }
+        catch (Exception ex)
+        {
+            ActionStatusText.Text = ex.Message;
+            ActionStatusText.Visibility = Visibility.Visible;
+        }
+    }
+
+    private static string? Empty(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+
+    private static string? JsonText(JsonElement row, string name) =>
+        row.ValueKind == JsonValueKind.Object && row.TryGetProperty(name, out var value) && value.ValueKind != JsonValueKind.Null
+            ? value.ToString()
+            : null;
+
+    private static decimal? JsonDec(JsonElement row, string name) =>
+        row.ValueKind == JsonValueKind.Object && row.TryGetProperty(name, out var value) && value.TryGetDecimal(out var number) ? number : null;
+
+    private static int? JsonInt(JsonElement row, string name) =>
+        row.ValueKind == JsonValueKind.Object && row.TryGetProperty(name, out var value) && value.TryGetInt32(out var number) ? number : null;
+
+    private static bool JsonBool(JsonElement row, string name) =>
+        row.ValueKind == JsonValueKind.Object && row.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.True;
+
+    private static decimal? ParseDec(string? value) =>
+        decimal.TryParse((value ?? "").Trim(), System.Globalization.NumberStyles.Number, System.Globalization.CultureInfo.InvariantCulture, out var number)
+            ? number
+            : null;
 
     private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
     {
@@ -243,6 +480,8 @@ public partial class MainWindow : Window
         LangButton.Content = L["Language"];
         NavConnection.Content = L["NavConnection"];
         NavBrand.Content = L["NavBrand"];
+        NavProfile.Content = "Tipo de producto";
+        NavSector.Content = "Ficha y frío";
         NavWarehouses.Content = L["NavWarehouses"];
         NavCurrent.Content = L["NavCurrent"];
         NavLabels.Content = L["NavLabels"];
@@ -458,6 +697,16 @@ public partial class MainWindow : Window
             PageTitle.Text = L["NavUsers"];
             helpKey = HelpTexts.Keys.Users;
         }
+        else if (NavProfile.IsChecked == true)
+        {
+            PageTitle.Text = "Tipo de producto";
+            helpKey = HelpTexts.Keys.Connection;
+        }
+        else if (NavSector.IsChecked == true)
+        {
+            PageTitle.Text = "Ficha y frío";
+            helpKey = HelpTexts.Keys.Current;
+        }
         else
         {
             PageTitle.Text = L["NavConnection"];
@@ -518,7 +767,8 @@ public partial class MainWindow : Window
         if (!IsLoaded) return;
         if (!_rt.Client.IsAuthenticated
             && sender is FrameworkElement fe
-            && !ReferenceEquals(fe, NavConnection))
+            && !ReferenceEquals(fe, NavConnection)
+            && !ReferenceEquals(fe, NavProfile))
         {
             NavConnection.IsChecked = true;
             ShowPanel(PanelConnection);
@@ -542,6 +792,8 @@ public partial class MainWindow : Window
         else if (NavHistory.IsChecked == true) ShowPanel(PanelHistory);
         else if (NavRegistros.IsChecked == true) ShowPanel(PanelRegistros);
         else if (NavUsers.IsChecked == true) ShowPanel(PanelUsers);
+        else if (NavProfile.IsChecked == true) ShowPanel(PanelProfile);
+        else if (NavSector.IsChecked == true) ShowPanel(PanelSector);
         else ShowPanel(PanelConnection);
         UpdatePageTitle();
         if (NavBrand.IsChecked == true)
@@ -550,6 +802,12 @@ public partial class MainWindow : Window
             _ = RefreshDataAsync();
         if (NavMap.IsChecked == true)
             ReloadMapFromSelection();
+        if (NavSector.IsChecked == true)
+            _ = LoadSectorAsync();
+        if (NavProfile.IsChecked == true)
+            ProfileCurrentText.Text = string.IsNullOrWhiteSpace(_rt.Settings.ProductProfile)
+                ? "Aún no hay tipo elegido."
+                : "Tipo actual: " + _rt.Settings.ProductProfile;
     }
 
     private void ShowPanel(UIElement panel)
@@ -563,6 +821,8 @@ public partial class MainWindow : Window
         PanelHistory.Visibility = Visibility.Collapsed;
         PanelRegistros.Visibility = Visibility.Collapsed;
         PanelUsers.Visibility = Visibility.Collapsed;
+        PanelProfile.Visibility = Visibility.Collapsed;
+        PanelSector.Visibility = Visibility.Collapsed;
         panel.Visibility = Visibility.Visible;
     }
 
@@ -1286,6 +1546,26 @@ public partial class MainWindow : Window
         }
     }
 
+    private async Task DrainPrintsAsync(string ownerApp)
+    {
+        var printer = _rt.Settings.LabelPrinter;
+        if (string.IsNullOrWhiteSpace(printer))
+            return;
+        try
+        {
+            var jobs = await _rt.Client.PendingPrintsAsync(ownerApp);
+            foreach (var job in jobs)
+            {
+                RawPrinter.Send(printer, System.Text.Encoding.UTF8.GetBytes(job.Payload));
+                await _rt.Client.CompletePrintAsync(job.Id);
+            }
+        }
+        catch
+        {
+            /* la cola se reintenta en el siguiente refresco */
+        }
+    }
+
     private async Task RefreshDataAsync(bool force = false)
     {
         if (!_rt.Client.IsAuthenticated)
@@ -1295,6 +1575,7 @@ public partial class MainWindow : Window
             return;
         }
         if ((!force && _busy) || _refreshing) return;
+        _rt.Client.ForgetStock();
         if (_rt.Client.ClaimsKnown && !_rt.Client.CanReadStock)
         {
             UpdateSessionStatus();
@@ -1322,6 +1603,15 @@ public partial class MainWindow : Window
                 });
             }
             NoWarehousesHint.Visibility = _warehouses.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+            try
+            {
+                await _rt.OpsHub.SubscribeAsync(_warehouses.Select(w => w.Id));
+            }
+            catch
+            {
+                /* el aviso en vivo no bloquea la lectura */
+            }
+            await DrainPrintsAsync("productos");
             var prevWh = ParkWarehouseBox.SelectedValue as Guid?;
             _rebindParkWarehouse = true;
             try

@@ -17,8 +17,6 @@ public sealed class WarehousePlacementMapper
     internal const string ParkReasonPrefix = "productos:";
     internal const string UnparkReasonPrefix = "productos-unpark:";
     private const string ClearReason = "productos-clear";
-    private const string LegacyParkReasonPrefix = "kngloo:";
-    private const string LegacyUnparkReasonPrefix = "kngloo-unpark:";
 
     private readonly LogiClient _logi;
     private readonly LocalParkHistory _history;
@@ -161,7 +159,7 @@ public sealed class WarehousePlacementMapper
             && l.IsActive)
             ?? throw new InvalidOperationException("position_not_found");
 
-        var here = (await _logi.ListStockAsync(ct))
+        var here = (await _logi.ListStockAsync(req.WarehouseId, ct))
             .Where(s => s.WarehouseId == req.WarehouseId && s.LocationId == position.Id && s.Quantity > 0)
             .ToList();
         if (here.Any(s => !IsAvailableStock(s)))
@@ -206,7 +204,7 @@ public sealed class WarehousePlacementMapper
                     throw new InvalidOperationException("slot_occupied");
                 (relocateDest, relocated) = await RelocateOccupantAsync(
                     req.WarehouseId, position, others, req.MoveRow.Value, req.MovePosition.Value, locations, opKeys, ct);
-                here = (await _logi.ListStockAsync(ct))
+                here = (await _logi.ListStockAsync(req.WarehouseId, ct))
                     .Where(s => s.WarehouseId == req.WarehouseId && s.LocationId == position.Id && s.Quantity > 0)
                     .ToList();
                 if (here.Any(s => !IsAvailableStock(s)))
@@ -289,7 +287,7 @@ public sealed class WarehousePlacementMapper
             && l.IsActive)
             ?? throw new InvalidOperationException("position_not_found");
 
-        var allAtPos = (await _logi.ListStockAsync(ct))
+        var allAtPos = (await _logi.ListStockAsync(warehouseId, ct))
             .Where(s => s.WarehouseId == warehouseId && s.LocationId == pos.Id && s.Quantity > 0)
             .ToList();
         var stockAtPos = allAtPos;
@@ -419,7 +417,7 @@ public sealed class WarehousePlacementMapper
         var root = FindRoot(locations)
             ?? throw new InvalidOperationException("root_not_found");
 
-        var here = (await _logi.ListStockAsync(ct))
+        var here = (await _logi.ListStockAsync(warehouseId, ct))
             .Where(s => s.WarehouseId == warehouseId && s.LocationId == pos.Id && s.Quantity > 0)
             .ToList();
         var mine = here.Where(s => s.MaterialId == materialId).ToList();
@@ -801,17 +799,13 @@ public sealed class WarehousePlacementMapper
         foreach (var mv in movements.OrderByDescending(m => m.PostedUtc))
         {
             var reason = mv.Reason ?? "";
-            var unparkPrefix = MatchPrefix(reason, UnparkReasonPrefix, LegacyUnparkReasonPrefix);
-            var parkPrefix = unparkPrefix is null
-                ? MatchPrefix(reason, ParkReasonPrefix, LegacyParkReasonPrefix)
-                : null;
-            var isUnpark = unparkPrefix is not null;
-            var isPark = parkPrefix is not null;
+            var isUnpark = reason.StartsWith(UnparkReasonPrefix, StringComparison.Ordinal);
+            var isPark = !isUnpark && reason.StartsWith(ParkReasonPrefix, StringComparison.Ordinal);
             if (!isPark && !isUnpark)
                 continue;
 
             // Keep quantity cuts (negative park-prefixed legs) in history.
-            var usedPrefix = isUnpark ? unparkPrefix! : parkPrefix!;
+            var usedPrefix = isUnpark ? UnparkReasonPrefix : ParkReasonPrefix;
             var json = reason[usedPrefix.Length..];
             var payload = ParkReason.Parse(json);
             list.Add(new ParkEvent(
@@ -827,16 +821,6 @@ public sealed class WarehousePlacementMapper
         return list;
     }
 
-    private static string? MatchPrefix(string reason, params string[] prefixes)
-    {
-        foreach (var prefix in prefixes)
-        {
-            if (reason.StartsWith(prefix, StringComparison.Ordinal))
-                return prefix;
-        }
-        return null;
-    }
-
     private async Task FreePositionAsync(
         Guid warehouseId,
         LogiLocationRow position,
@@ -845,7 +829,7 @@ public sealed class WarehousePlacementMapper
         OpIdempotencyKeys opKeys,
         CancellationToken ct)
     {
-        var stock = (await _logi.ListStockAsync(ct))
+        var stock = (await _logi.ListStockAsync(warehouseId, ct))
             .Where(s =>
                 s.WarehouseId == warehouseId
                 && s.LocationId == position.Id
@@ -1017,7 +1001,7 @@ public sealed class WarehousePlacementMapper
             ?? throw new InvalidOperationException("position_not_found");
         if (dest.Id == source.Id)
             throw new InvalidOperationException("invalid_slot");
-        var stock = await _logi.ListStockAsync(ct);
+        var stock = await _logi.ListStockAsync(warehouseId, ct);
         if (stock.Any(s => s.LocationId == dest.Id && s.Quantity > 0))
             throw new InvalidOperationException("dest_occupied");
 
@@ -1068,7 +1052,7 @@ public sealed class WarehousePlacementMapper
         if (delta <= 0)
             return;
 
-        var stock = await _logi.ListStockAsync(ct);
+        var stock = await _logi.ListStockAsync(warehouseId, ct);
         var rootQty = AvailableQuantity(
             stock.Where(s => s.WarehouseId == warehouseId && s.LocationId == rootId),
             materialId,
@@ -1216,7 +1200,7 @@ public sealed class WarehousePlacementMapper
     {
         if (lotId is Guid pinned && pinned != Guid.Empty)
         {
-            var atPos = (await _logi.ListStockAsync(ct)).Where(s =>
+            var atPos = (await _logi.ListStockAsync(warehouseId, ct)).Where(s =>
                 s.WarehouseId == warehouseId && s.LocationId == positionId);
             current = AvailableQuantity(atPos, materialId, pinned);
         }
@@ -1227,7 +1211,7 @@ public sealed class WarehousePlacementMapper
         if (delta < 0)
         {
             var remaining = -delta;
-            var atPos = (await _logi.ListStockAsync(ct))
+            var atPos = (await _logi.ListStockAsync(warehouseId, ct))
                 .Where(s =>
                     s.MaterialId == materialId
                     && s.WarehouseId == warehouseId
@@ -1260,7 +1244,7 @@ public sealed class WarehousePlacementMapper
             return;
         }
 
-        var stock = await _logi.ListStockAsync(ct);
+        var stock = await _logi.ListStockAsync(warehouseId, ct);
         var rootLines = stock
             .Where(s =>
                 s.MaterialId == materialId
