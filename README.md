@@ -4,6 +4,10 @@ Cliente de escritorio y Android para ubicar productos (EAN-13, DUN-14 y lectura 
 
 Trabaja contra [Logi Compass](https://github.com/OtherIndieProjects/logi-compass): el servidor guarda materiales, códigos de barras, stock y auditoría. Esta aplicación es la cara del almacén de productos (mapa, ubicar, corregir, mover y sacar).
 
+![Tipo de producto](docs/presentacion/01-tipo-producto.png)
+
+Presentación con capturas: [`docs/es/presentacion.md`](docs/es/presentacion.md).
+
 ## Guía para novatos
 
 - Markdown: [`docs/es/Guia-Gestion-Almacen-Productos.md`](docs/es/Guia-Gestion-Almacen-Productos.md)
