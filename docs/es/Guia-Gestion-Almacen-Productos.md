@@ -1,259 +1,102 @@
-# Guía Gestión almacén de productos — Manual para novatos
+# Guía del almacén de productos
 
-**Fecha:** 2026-12-08 (Europe/Madrid) · Release **1.0.0**  
-**Producto:** GestionAlmacenProductos (cliente PC WPF + Android)  
-**Público:** quien **no** sabe logística ni códigos GS1.  
-**Fuente:** `docs/es/Guia-Gestion-Almacen-Productos.md` · **PDF:** `docs/Guia-Gestion-Almacen-Productos.pdf`  
-**Servidor:** Logi Compass — guía `docs/es/Guia-Logi-Compass.md` (en el repo logi-compass)
+Manual para quien empieza y todavía no conoce los códigos de barras ni el programa.
 
-UI amigable: menú lateral, formulario de ubicar, **(i)** en cada campo y pantalla crítica.  
-El stock **vive en Logi Compass**; esta app es la cara del almacén de productos (mapa + ubicar/sacar).
+Este programa es el puesto de la nave de productos. Sirve para crear los huecos, leer un código, ubicar, mover y sacar mercancía, y llevar la ficha y el frío. El stock vive en Logi Compass. La campa de vehículos y el puesto de operarios son otros programas.
 
----
+En el PC, el botón **(i)** explica cada pantalla.
 
-## Índice
+## Antes de empezar
 
-1. [Antes de empezar](#a-antes-de-empezar)
-2. [Glosario](#b-glosario)
-3. [Relación con Logi Compass](#b2-relación-con-logi-compass)
-4. [Pantallas una a una](#c-pantallas-una-a-una)
-5. [Flujos de punta a punta](#d-flujos-de-punta-a-punta)
-6. [Anexo](#e-anexo)
+1. Arranque el servidor de Logi Compass. En el mismo PC, la dirección habitual es `http://127.0.0.1:5088`.
+2. Abra el programa del PC o la aplicación Android.
+3. Escriba la dirección, el usuario y la contraseña, y entre.
 
----
+La cuenta necesita permiso para ver stock. Para ubicar hace falta también permiso de ajuste, traspaso y ubicaciones.
 
-# A. Antes de empezar
+## Tipo de producto
 
-## A.1 Qué es
+La primera vez el puesto pregunta qué va a enseñar:
 
-**GestionAlmacenProductos** es la consola de almacén para artículos con código de barras (EAN, DUN, GS1…).
+- **Genéricos.** Ficha completa.
+- **Alimentación.** Temperatura y alérgenos. Sin número ONU.
+- **Químicos.** Temperatura, ONU y clase de almacenamiento. Sin alérgenos.
+- **Farmacia.** Serie y los datos de ese tipo.
 
-| Pieza | Qué hace |
+Se cambia después en **Tipo de producto**.
+
+## Primera vez, sin datos
+
+1. En **Almacenes**, cree uno con nombre, filas y columnas. Los huecos se crean en Logi Compass.
+2. Si el material ya existe, en Logi Compass puede asociarle el EAN o el DUN. Si el código es nuevo, el puesto lo da de alta al ubicar.
+3. En **Estado**, lea o escriba el código, indique fila y puesto, y ubique.
+4. En **Almacenes**, elija un hueco y guarde su zona si ese hueco tiene temperatura, alérgeno, clase o cantidad máxima.
+
+## Pantallas
+
+| Pantalla | Para qué sirve |
 | --- | --- |
-| **PC (oficina)** | Login, crear almacenes, mapa, ubicar, mover ocupante, sacar, historial, registros, chat, inventario Logi, marca |
-| **Android (campo)** | Login, catálogo import, leer GS1/cámara, ubicar (cantidad/lote), sacar plaza, chat |
-| **Logi Compass** | Materiales, códigos, stock, auditoría, chat multi-app, aduanas, compras/ventas |
+| Conexión | Dirección del servidor, usuario y contraseña. Aquí se configuran la báscula y la impresora. |
+| Almacenes | Crear la nave y guardar la zona de cada hueco. |
+| Estado | Ubicar, corregir, mover y sacar. El gráfico resume el stock. |
+| Etiquetas | Imprimir EAN, DUN, GS1 o QR. |
+| Ubicaciones | Mapa de libres y ocupados. El stock se mueve en Estado. |
+| Historial | Movimientos de este puesto. |
+| Registros | Consultas y, con permiso, el registro de Logi Compass. |
+| Usuarios | Cuentas que este puesto puede ver. |
+| Empresa | Nombre y logo. |
+| Ficha y frío | Temperatura, alérgenos, ONU, clase o serie, según el tipo. La sonda se elige de la lista. Las excursiones salen con su estado. |
 
-No mezcla campas de vehículos: solo sitios con tipo **Almacén**.
+## Ubicar
 
-## A.2 Requisitos
+1. Elija un almacén de productos.
+2. Indique el EAN, el DUN o lea el código. Basta uno válido.
+3. Si el código es nuevo, escriba la descripción.
+4. Indique cantidad, fila y puesto.
+5. Si la plaza está ocupada por otro artículo, indique a qué plaza libre se mueve el que estaba.
+6. Confirme.
 
-1. Servidor **Logi Compass** en marcha (API típica `http://127.0.0.1:5088`).  
-2. Migración de **códigos de barras** aplicada en Logi.  
-3. Usuario con permisos de almacén / stock (y opcionales de auditoría / usuarios).
+Al cambiar el lote, la cantidad que se propone es la de ese lote. Si el código ya pertenece a otro artículo, no se ubica con ese código.
 
-## A.3 Arranque
+Un SSCC es un bulto de expedición. No se ubica como si fuera el artículo.
 
-1. Arranque **Servidor** Logi.  
-2. Abra `GestionAlmacenProductos.PC.exe` (o la APK).  
-3. En **Conexión**: URL + usuario + contraseña → **Entrar**.  
-4. Pulse **(i)** junto al título o a cada campo si no entiende un concepto.
+## Sacar y mover
 
-## A.4 Primera vez (cero datos)
+Si hay un código escrito, se saca solo ese artículo. Si el código está vacío, la confirmación vacía la plaza. Si la plaza está ocupada y hay que dejar otro artículo, primero se mueve el que estaba a una plaza libre.
 
-1. **Almacenes** → crear uno (nombre, filas × columnas). Se crean ubicaciones en Logi.  
-2. Opcional en Logi **Maestros → Materiales → Códigos…**: asociar EAN/DUN.  
-3. **Estado** → Leer código o escribir EAN/DUN → fila/puesto → **Ubicar**.  
-4. Si el código no existía, se da de alta al ubicar.
+## Etiquetas
 
-## A.5 Catálogo de la app (PC → móvil)
+En el PC, lea el código para encontrar el material. Puede imprimir la etiqueta completa del artículo o solo el código. Elija tamaño y orientación, mire la vista previa e imprima. La impresora es la de este puesto.
 
-El catálogo (`catalog.json`) es **local por dispositivo**. Los operarios solo ven almacenes/materiales incluidos.
+## Ficha y frío
 
-1. En PC (Admin/Gerente): **Catálogo** → marcar almacenes/materiales → **Guardar**.  
-2. **Exportar…** → guarda `catalog.json` y lo copia al portapapeles.  
-3. En Android: **Catálogo** → pegar JSON o abrir el archivo → **Importar**.  
-4. Sin importar, un operario en el móvil verá **cero almacenes**.
+La ficha guarda lo que ese tipo de producto necesita. La sonda se elige entre los dispositivos dados de alta. Si una lectura sale de la banda de temperatura, se abre una excursión. El stock de ese hueco pasa a calidad hasta que se libera, se da por dañado o se bloquea.
 
-## A.6 Confirmación e idempotencia
+## Móvil
 
-Ubicar, liberar plaza, crear almacén, herramientas de inventario (reconciliar / borrar código / postear conteo), importar catálogo, reset de marca y logout piden **confirmación**, bloquean el botón en vuelo y muestran OK al terminar. Los movimientos de stock llevan `Idempotency-Key` por acción de negocio (retry 401 reutiliza la misma key).
+En el campo se lee el código, se indica fila y puesto, y se envía. Crear almacenes, imprimir y configurar la báscula se hace en el PC.
 
-## A.7 Chat entre apps
+El operario del móvil solo ve los almacenes y materiales del catálogo importado en ese aparato. El catálogo se prepara en el PC, se exporta y se importa en Android. Sin esa importación, la lista sale vacía. Ese fichero no se usa en la campa de vehículos.
 
-El **Chat** usa la API/hub de Logi (`/api/v1/internal/chat/*`, `/hubs/chat`). Productos y Vehículos (y otras apps) hablan entre sí vía el servidor; no hay P2P. Permisos: `Chat.Read` (ver) y `Chat.Post` (enviar/DM). Cada mensaje muestra el origen (`clientApp`: `productos` / `vehiculos`). Tras renovar el token JWT, el hub se reengancha solo.
+## Códigos
 
-Tras el login, la app se suscribe a **todos** los canales visibles del hub para toasts/badges; cambiar o cerrar la ventana de chat solo cambia el historial REST del canal activo (no corta las notificaciones en vivo). El hub vive en el puerto interno (`5088`), no en el portal.
-
-## A.8 Inventario Logi (PC)
-
-Botón **Inventario**: bajo mínimo, reconciliar stock, listar lotes, listar/borrar códigos de barras (elige el código en el combo), crear conteo cíclico y postearlo (con `Idempotency-Key`). La **alta de lotes** se hace en Logi (p.ej. recepción); esta app lista y usa el lote al ubicar.
-
----
-
-# B. Glosario
-
-| Término | En corto |
+| Código | Qué es |
 | --- | --- |
-| **EAN-13 / GTIN-13** | 13 dígitos de la **unidad de consumo** (lo que suele llevar el producto suelto). |
-| **DUN-14 / GTIN-14** | 14 dígitos de la **caja / unidad logística**. |
-| **ITF-14** | Cómo se **imprime** el DUN-14 en barras. No es un «EAN-14» oficial. |
-| **GTIN** | Familia de códigos 8–14 dígitos con dígito de control. |
-| **GS1-128** | Código con datos extra: lote (AI 10), caducidad (17), cantidad (30/37)… |
-| **SSCC** | Código de **bulto de expedición**. No se ubica como artículo en una plaza. |
-| **Plaza / fila / puesto** | Hueco en la rejilla del almacén. |
-| **Ubicar / Corregir** | Poner o ajustar cantidad en una plaza (movimiento en Logi). |
-| **Sacar** | Vaciar la plaza (stock vuelve a la raíz del almacén). |
-| **Mover a** | Si la plaza está ocupada por otro artículo, destino libre para el ocupante. |
-| **(i)** | Botón de ayuda: qué es, para qué sirve, error típico. |
+| EAN-13 | La unidad que se vende suelta. |
+| DUN-14 | La caja. |
+| Código con lote | Puede traer lote, caducidad o cantidad. |
+| SSCC | El bulto de expedición. |
 
-## B2. Relación con Logi Compass
+## Si algo no cuadra
 
-| En Logi Compass | En esta app |
+| Qué ve | Qué hacer |
 | --- | --- |
-| Maestros / Códigos… / RF | Registro y lectura GS1 del artículo |
-| Stock y ubicaciones | Mapa + ubicar / sacar |
-| Auditoría | Prefijo `productos:` en motivos de movimiento |
-| Tipo Campa / Nave | **No** se listan aquí |
-| Tipo **Almacen** | Sí: solo estos almacenes |
+| Código no válido | El EAN tiene 13 dígitos y el DUN 14, con el dígito de control correcto. |
+| Plaza ocupada | Indique una plaza libre para el artículo que ya estaba. |
+| El servidor no responde | Arranque Logi Compass y revise la dirección y el puerto 5088. |
+| El móvil no muestra almacenes | Importe el catálogo en ese aparato. |
+| No puede ubicar | Pida a administración los permisos de stock y ubicaciones. |
 
----
+## Qué no se hace aquí
 
-# C. Pantallas una a una
-
-Pulse **(i)** en el título de cada pantalla o en el campo.
-
-| Pantalla | Para qué | Cómo empezar |
-| --- | --- | --- |
-| **Conexión** | URL Logi, login, permisos visibles | Probar servidor → Entrar |
-| **Almacenes** | Crear rejilla Almacen (filas×columnas) | Nombre + filas + columnas → Crear |
-| **Estado** | KPI, formulario ubicar/sacar, lista actual | Leer código o rellenar EAN/DUN |
-| **Etiquetas** | Etiqueta global GS1 (toda la ficha) o simbología suelta; pegatina / A6-A5 / DIN A4 | Leer código → modo/estilo/orientación → tamaño → vista previa → Imprimir |
-| **Mapa** | Vista visual libres/ocupados y zonas | Orientarse; el stock se mueve en Estado |
-| **Historial** | Movimientos ubicar/sacar de la app | Filtrar por EAN/descripción |
-| **Registros** | Aparcamientos + auditoría Logi (si permiso) | Filtrar / exportar CSV-JSON |
-| **Usuarios** | Lectura de usuarios Logi | Requiere User.Read |
-| **Empresa** | Marca white-label (nombre, logo, colores) | Carpeta `branding/` o editor |
-
-## C.1 Ubicar (detalle)
-
-1. **Almacén** del tipo Almacen.  
-2. **EAN-13** y/o **DUN-14** (basta uno válido).  
-3. **Descripción** (obligatoria si el código es nuevo).  
-4. **Cantidad**, **fila**, **puesto**.  
-5. Si sale plaza ocupada → **Mover a fila/puesto** libres.  
-6. **Ubicar / Corregir**.  
-
-Al cambiar el lote, la cantidad que se propone es la de ese lote, no la suma de la plaza. Si el EAN o el DUN ya pertenece a otro artículo, no se ubica: hay que usar el código de ese artículo o dar de alta otro código.
-
-**Leer código:** pregunta a Logi; puede rellenar lote/caducidad en notas si viene en GS1-128.  
-**SSCC:** mensaje de bulto; no use Ubicar como si fuera un EAN.
-
-## C.2 Etiquetas (oficina)
-
-### Modo etiqueta global (recomendado)
-
-1. **Lea código** para resolver el material en Logi (obligatorio: hace falta el materialId).  
-2. Modo **Etiqueta global (GS1)** → estilo:
-   - **Pasaporte** — todo lo rellenado (nombre, código, UoM, EAN, DUN/pack, HS, origen…).
-   - **Trade item** — unidad de venta.
-   - **Caja / outer** — ITF-14.
-   - **Unidad logística** — SSCC abajo (norma GS1).
-3. Orientación **vertical** u **horizontal** (landscape: texto a la izquierda, códigos a la derecha).  
-4. Tamaño (50×30 … A6/A5 GS1, 100×150, 4×6 in, DIN A4 o mm libres). La tipografía se ajusta sola; si no cabe, la app ofrece el tamaño recomendado.  
-5. **Vista previa** → **Imprimir…** (Windows).  
-El PNG compuesto lo genera Logi (`/materials/{id}/label.png`).
-
-### Modo simbología suelta
-
-1. Pegue o lea un código.  
-2. Elija simbología (auto: 13→EAN-13, 14→ITF-14/DUN) y tamaño.  
-3. Vista previa → Imprimir. Logi solo pinta el código (`/labels.png`); esta pantalla añade textos locales.
-
-## C.3 Android
-
-Misma idea en campo: EAN/DUN + fila/puesto + enviar.  
-Sacar, mover ocupante, crear almacenes e **imprimir etiquetas** → **consola PC**.
-
----
-
-# D. Flujos de punta a punta
-
-## D.1 Primera ubicación con EAN-13
-
-1. Conexión → login.  
-2. Crear almacén 3×5.  
-3. Estado → pegar EAN-13 válido → descripción → fila 1 puesto 1 → Ubicar.  
-4. Comprobar en lista/mapa.
-
-## D.2 Caja con DUN-14
-
-1. Indicar DUN-14 (14 dígitos).  
-2. Cantidad = unidades que deja en la plaza (p. ej. 12 si es una caja de 12 y así lo quiere).  
-3. Ubicar.
-
-## D.3 GS1-128 con lote / caducidad
-
-1. **Leer código** con cadena `(01)…(10)LOTE(17)AAMMDD…`.  
-2. Revisar notas/lote rellenados.  
-3. Completar plaza → Ubicar.
-
-## D.4 Plaza ocupada
-
-1. Ubicar en una plaza que ya tiene otro artículo.  
-2. Error → rellenar **Mover a** con plaza libre.  
-3. Volver a Ubicar: el ocupante se traslada y el nuevo queda en la plaza.
-
-## D.5 Sacar
-
-1. Fila y puesto del artículo.  
-2. Si hay un código escrito, se saca solo ese artículo. Si el código está vacío, la confirmación de toda la plaza vacía la celda.  
-3. **Sacar de la plaza** → confirmar.  
-4. La plaza queda libre del artículo sacado (o entera, si se confirmó toda la plaza).
-
-## D.6 Historial y export
-
-1. Historial: movimientos de esta app.  
-2. Registros: con Audit.Verify, más eventos Logi + export.
-
-## D.7 Imprimir etiqueta global / EAN / DUN
-
-1. Etiquetas → **Leer código** (material Logi).  
-2. Modo **Etiqueta global** → estilo Pasaporte → orientación vertical → medio 100×150 (o A6).  
-3. Vista previa (debe mostrar nombre, UoM, EAN, DUN si existen) → Imprimir.  
-4. Alternativa: modo simbología suelta para un solo EAN-13/ITF-14 en pegatina 50×30.
-
----
-
-# E. Anexo
-
-## E.1 Checklist día 1
-
-- [ ] Servidor Logi en marcha  
-- [ ] Login OK en Productos  
-- [ ] Almacén tipo Almacen creado  
-- [ ] Primera ubicación EAN o DUN  
-- [ ] Probar Leer código  
-- [ ] Probar plaza ocupada + Mover a  
-- [ ] Probar Sacar  
-
-## E.2 Permisos útiles (Logi)
-
-| Acción en la app | Permiso típico en Logi |
-| --- | --- |
-| Crear almacén / ubicaciones | Warehouse / Location |
-| Ubicar / sacar / mover | Stock |
-| Ver usuarios | User.Read |
-| Exportar auditoría completa | Audit.Verify |
-| Marca | Gestión local (PC) |
-
-## E.3 Errores frecuentes
-
-| Mensaje | Qué hacer |
-| --- | --- |
-| Código EAN/DUN inválido | 13 o 14 dígitos con dígito de control correcto |
-| Plaza ocupada | Rellenar «Mover a» con plaza libre |
-| Destino ocupado | Elegir otra plaza libre |
-| SSCC | No ubicar como artículo; es bulto |
-| Sin sesión / 403 | Login o pedir rango/permisos en Logi |
-| Servidor no responde | Arrancar Host; revisar URL/puerto |
-
-## E.4 Fuera de alcance
-
-Compras, ventas, picking de pedidos, facturas, Studio SAP → **Logi Compass** (guía novatos del servidor).  
-Campas de vehículos → **GestionAlmacenVehiculos** (otro programa).
-
-## E.5 Ayuda (i)
-
-En el PC, el botón circular **i** abre un texto corto: qué es, utilidad, cuándo usarlo y error típico.  
-Úselo siempre que un campo (EAN, DUN, Mover a…) no le resulte familiar.
+Compras, ventas, preparación de pedidos y facturas se llevan en Logi Compass. Las campas se llevan en el programa de vehículos. El trabajo de recepción y expedición de la nave se lleva en el puesto de operarios.
